@@ -457,13 +457,54 @@
           }
         }(document, 'script', 'zl-widget-s');
       }
-      function loadGoogleBooking() {
+      function loadCalBooking() {
         const profile = document.querySelector('[data-page="julianna-nowicka"]');
         if (!profile || profile.hidden) return;
-        const frame = profile.querySelector('[data-google-booking]');
-        if (frame && !frame.hasAttribute('src')) {
-          frame.setAttribute('src', frame.dataset.bookingSrc);
-        }
+        const host = profile.querySelector('#julianna-cal-booking');
+        if (!host || host.dataset.initialized === 'true') return;
+        // Oficjalna kolejka SDK Cal.com; skrypt ładuje się przy wejściu na profil.
+        (function (C, A, L) {
+          const p = function (api, args) { api.q.push(args); };
+          const d = C.document;
+          C.Cal = C.Cal || function () {
+            const cal = C.Cal;
+            const args = arguments;
+            if (!cal.loaded) {
+              cal.ns = {};
+              cal.q = cal.q || [];
+              const script = d.createElement('script');
+              script.src = A;
+              script.async = true;
+              d.head.appendChild(script);
+              cal.loaded = true;
+            }
+            if (args[0] === L) {
+              const api = function () { p(api, arguments); };
+              const namespace = args[1];
+              api.q = api.q || [];
+              if (typeof namespace === 'string') {
+                cal.ns[namespace] = cal.ns[namespace] || api;
+                p(cal.ns[namespace], args);
+                p(cal, ['initNamespace', namespace]);
+              } else p(cal, args);
+              return;
+            }
+            p(cal, args);
+          };
+        })(window, 'https://app.cal.com/embed/embed.js', 'init');
+        window.Cal('init', 'julianna', { origin: 'https://app.cal.com' });
+        window.Cal.ns.julianna('inline', {
+          elementOrSelector: '#julianna-cal-booking',
+          calLink: 'julianna-nowicka-sbpegv/konsultacja',
+          config: { layout: 'month_view', theme: 'light', locale: 'pl' }
+        });
+        window.Cal.ns.julianna('ui', {
+          theme: 'light',
+          styles: { branding: { brandColor: '#102436' } },
+          hideEventTypeDetails: false,
+          layout: 'month_view'
+        });
+        host.dataset.initialized = 'true';
       }
       function render(moveFocus = false) {
         const hash = location.hash.slice(1);
@@ -483,7 +524,7 @@
         document.title = pageTitles[page];
         refreshEmbeddedLayouts();
         if (page === 'arkadiusz-gasiorek') requestAnimationFrame(loadDoctorWidget);
-        if (page === 'julianna-nowicka') requestAnimationFrame(loadGoogleBooking);
+        if (page === 'julianna-nowicka') requestAnimationFrame(loadCalBooking);
         if (page === 'warsztaty') requestAnimationFrame(loadWorkshopMedia);
         else workshopCarousel?.pause();
         patients.classList.toggle('is-current', ['psychoterapia', 'specjalisci', 'arkadiusz-gasiorek', 'julianna-nowicka'].includes(page));
