@@ -296,3 +296,6 @@
     .profile-help-list li::marker{color:var(--gold)}
 
     @media print{.cal-booking-embed{display:none}}
+
+    /* Tytuł aktualnego seminarium: przenoszenie tylko całych słów. */
+    #narcyzm-card-title,#narcyzm-article-title{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:balance}
