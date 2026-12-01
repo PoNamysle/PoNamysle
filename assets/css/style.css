@@ -299,3 +299,9 @@
 
     /* Tytuł aktualnego seminarium: przenoszenie tylko całych słów. */
     #narcyzm-card-title,#narcyzm-article-title{hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+
+/* Plakat zastępujący tymczasowo panel Instagrama. */
+.workshops-layout>.workshops-announcement{padding:0;border:1px solid var(--navy);border-radius:12px;overflow:hidden}
+.workshops-announcement a{display:block}
+.workshops-announcement img{display:block;width:100%;max-width:100%;height:auto}
+.workshops-instagram[hidden]{display:none!important}

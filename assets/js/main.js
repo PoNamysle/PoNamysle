@@ -353,6 +353,7 @@
         const profile = workshopInstagramURL(workshopMedia.instagramProfileUrl, 'profile');
         const post = workshopInstagramURL(workshopMedia.instagramPostUrl, 'post');
         const embed = page.querySelector('[data-workshops-instagram-embed]');
+        if (!embed || embed.closest('[hidden]')) return;
         const quote = embed.querySelector('blockquote');
         quote.setAttribute('data-instgrm-permalink', post || profile);
         const note = page.querySelector('[data-instagram-load-note]');
